@@ -1,0 +1,19 @@
+# Secrets (clé d'API Riot, etc.)
+.env
+.env.*
+!.env.example
+
+# Binaires Go
+*.exe
+*.out
+/bin/
+
+# Tests et couverture
+*.test
+coverage.out
+
+# Dossiers d'éditeurs et OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
