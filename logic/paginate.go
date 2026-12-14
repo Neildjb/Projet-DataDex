@@ -1,44 +1,65 @@
 package logic
 
-import (
-	"strings"
+var TaillesAutorisees = []int{5, 10, 15}
 
-	"DataDex/model"
-)
+const TailleParDefaut = 10
 
-type Criteres struct {
-	Q        string
-	Resultat string
-	Position string
-	Mode     string
+type Page struct {
+	Numero        int
+	Taille        int
+	TotalPages    int
+	TotalElements int
+	Debut         int
+	Fin           int
+	Pages         []int
+	APrecedente   bool
+	ASuivante     bool
 }
 
-func Filtrer(liste []model.MatchSummary, c Criteres) []model.MatchSummary {
-	q := strings.ToLower(strings.TrimSpace(c.Q))
-	resultat := make([]model.MatchSummary, 0, len(liste))
-
-	for _, match := range liste {
-		if q != "" &&
-			!strings.Contains(strings.ToLower(match.Champion), q) &&
-			!strings.Contains(strings.ToLower(match.Mode), q) {
-			continue
+func Paginer(total, numero, taille int) Page {
+	tailleAutorisee := false
+	for _, taillePossible := range TaillesAutorisees {
+		if taille == taillePossible {
+			tailleAutorisee = true
+			break
 		}
-
-		if c.Resultat == "win" && !match.Win {
-			continue
-		}
-		if c.Resultat == "loss" && match.Win {
-			continue
-		}
-		if c.Position != "" && match.Position != c.Position {
-			continue
-		}
-		if c.Mode != "" && match.Mode != c.Mode {
-			continue
-		}
-
-		resultat = append(resultat, match)
+	}
+	if !tailleAutorisee {
+		taille = TailleParDefaut
 	}
 
-	return resultat
+	totalPages := (total + taille - 1) / taille
+	if totalPages < 1 {
+		totalPages = 1
+	}
+
+	if numero < 1 {
+		numero = 1
+	}
+	if numero > totalPages {
+		numero = totalPages
+	}
+
+	debut := (numero - 1) * taille
+	fin := debut + taille
+	if fin > total {
+		fin = total
+	}
+
+	pages := make([]int, totalPages)
+	for i := range pages {
+		pages[i] = i + 1
+	}
+
+	return Page{
+		Numero:        numero,
+		Taille:        taille,
+		TotalPages:    totalPages,
+		TotalElements: total,
+		Debut:         debut,
+		Fin:           fin,
+		Pages:         pages,
+		APrecedente:   numero > 1,
+		ASuivante:     numero < totalPages,
+	}
 }
