@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"net/url"
 	"strings"
 
 	"DataDex/api"
@@ -48,13 +49,15 @@ func Search(w http.ResponseWriter, r *http.Request) {
 	}
 
 	donnees := struct {
-		Compte   model.Account
-		Summoner model.Summoner
-		Ligues   []model.LeagueEntry
+		Compte     model.Account
+		Summoner   model.Summoner
+		Ligues     []model.LeagueEntry
+		LienJoueur string
 	}{
-		Compte:   compte,
-		Summoner: summoner,
-		Ligues:   ligues,
+		Compte:     compte,
+		Summoner:   summoner,
+		Ligues:     ligues,
+		LienJoueur: "/player/" + url.PathEscape(compte.GameName) + "/" + url.PathEscape(compte.TagLine),
 	}
 
 	render(w, "search.html", PageData{
