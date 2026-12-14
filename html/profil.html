@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nova Tracker | analyse et suivi de progression League of Legends" />
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../css/images/favicon.png">
+    <title>Nova Tracker</title>
+</head>
+<body class="about">
+    <!-- HEADER -->
+    <header>
+        <a href="index.html">Accueil</a>
+        <a href="about-us.html">About-us</a>
+        <!-- RECHERCHE -->
+        <search>
+            <form action="/recherche" method="get">
+                <input
+                    type="search"
+                    id="champ-recherche"
+                    name="q"
+                    placeholder="ENTER USER#TAG"
+                    required
+                />
+                <button type="submit">Rechercher</button>
+            </form>
+        </search>
+    </header>
+
+    <main>
+        <h1>Nova Tracker</h1>
+
+        <!-- OVERVIEW -->
+        <section class="bloc">
+            <h2>Overview</h2>
+
+            <!-- AVATAR + PSEUDO -->
+            <div class="identite">
+                <img class="avatar" src="../css/images/favicon.png" alt="Icône de profil">
+                <div class="infos">
+                    <span class="niveau">Niveau 312</span>
+                    <p class="pseudo">KC Theo<span class="tag">#goat</span></p>
+                </div>
+            </div>
+
+            <!-- RESUME : 3 CARTES -->
+            <div class="resume">
+                <!-- RANG -->
+                <div class="carte">
+                    <h3>Solo/Duo</h3>
+                    <p class="gros">Diamant II</p>
+                    <p>45 LP</p>
+                    <p>120V 98D, 55 % de victoires</p>
+                </div>
+
+                <!-- KDA GLOBAL -->
+                <div class="carte">
+                    <h3>KDA sur 10 parties</h3>
+                    <p class="gros">3.4</p>
+                    <p>6.2 / 4.1 / 7.8</p>
+                </div>
+
+                <!-- PERSOS -->
+                <div class="carte">
+                    <h3>Champions les plus joués</h3>
+                    <ul class="persos">
+                        <li>
+                            <img src="../css/images/favicon.png" alt="Ahri">
+                            <span>Ahri</span>
+                            <span>5 parties, 60 %</span>
+                        </li>
+                        <li>
+                            <img src="../css/images/favicon.png" alt="Lux">
+                            <span>Lux</span>
+                            <span>3 parties, 33 %</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTIQUE -->
+        <section class="bloc">
+            <h2>Statistique</h2>
+
+            <!-- LISTE DES PARTIES -->
+            <ul class="parties">
+                <!-- WIN -->
+                <li class="partie victoire">
+                    <!-- CHAMPION -->
+                    <img class="champion" src="../css/images/favicon.png" alt="Ahri">
+                    <!-- RESULTAT ET DUREE -->
+                    <div class="resultat">
+                        <strong>Victoire</strong>
+                        <span>32:15</span>
+                    </div>
+                    <!-- KDA -->
+                    <div class="kda">
+                        <strong>8 / 2 / 10</strong>
+                        <span>9.0 KDA</span>
+                    </div>
+                    <!-- CS -->
+                    <span class="cs">214 CS</span>
+                    <!-- ITEM -->
+                    <div class="items">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                    </div>
+                </li>
+
+                <!-- LOOSE -->
+                <li class="partie defaite">
+                    <!-- CHAMPION -->
+                    <img class="champion" src="../css/images/favicon.png" alt="Lux">
+                    <!-- RESULTAT ET DUREE -->
+                    <div class="resultat">
+                        <strong>Défaite</strong>
+                        <span>27:40</span>
+                    </div>
+                    <!-- KDA -->
+                    <div class="kda">
+                        <strong>3 / 7 / 5</strong>
+                        <span>1.1 KDA</span>
+                    </div>
+                    <!-- CS -->
+                    <span class="cs">168 CS</span>
+                    <!-- ITEM -->
+                    <div class="items">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <img src="../css/images/favicon.png" alt="">
+                        <span class="vide"></span>
+                        <span class="vide"></span>
+                        <span class="vide"></span>
+                        <img src="../css/images/favicon.png" alt="">
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
