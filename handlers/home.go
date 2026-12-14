@@ -8,13 +8,13 @@ func Home(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	render(w, "home.html", PageData{
+	render(w, "index.html", PageData{
 		Titre: "Accueil",
 	})
 }
 
 func About(w http.ResponseWriter, r *http.Request) {
-	render(w, "about.html", PageData{
+	render(w, "about-us.html", PageData{
 		Titre: "A propos",
 	})
 }

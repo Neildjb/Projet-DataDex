@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-package logic
-=======
 package logic
 
 import (
@@ -45,4 +42,3 @@ func Filtrer(liste []model.MatchSummary, c Criteres) []model.MatchSummary {
 
 	return resultat
 }
->>>>>>> handlers

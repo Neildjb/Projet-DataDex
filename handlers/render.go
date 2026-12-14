@@ -29,7 +29,7 @@ func InitTemplates() error {
 	}
 
 	var err error
-	templates, err = template.New("").Funcs(fonctions).ParseGlob("templates/*.html")
+	templates, err = template.New("").Funcs(fonctions).ParseGlob("html/*.html")
 	return err
 }
 

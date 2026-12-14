@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	"DataDex/api"
-	"DataDex/model"
 )
 
 func Search(w http.ResponseWriter, r *http.Request) {
@@ -36,32 +35,6 @@ func Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	summoner, err := api.GetSummoner(compte.PUUID)
-	if err != nil {
-		afficherErreurAPI(err)
-		return
-	}
-
-	ligues, err := api.GetLeagueEntries(compte.PUUID)
-	if err != nil {
-		afficherErreurAPI(err)
-		return
-	}
-
-	donnees := struct {
-		Compte     model.Account
-		Summoner   model.Summoner
-		Ligues     []model.LeagueEntry
-		LienJoueur string
-	}{
-		Compte:     compte,
-		Summoner:   summoner,
-		Ligues:     ligues,
-		LienJoueur: "/player/" + url.PathEscape(compte.GameName) + "/" + url.PathEscape(compte.TagLine),
-	}
-
-	render(w, "search.html", PageData{
-		Titre:   "Résultat de recherche",
-		Donnees: donnees,
-	})
+	lienJoueur := "/player/" + url.PathEscape(compte.GameName) + "/" + url.PathEscape(compte.TagLine)
+	http.Redirect(w, r, lienJoueur, http.StatusSeeOther)
 }

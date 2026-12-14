@@ -4,22 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nova Tracker | analyse et suivi de progression League of Legends" />
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="icon" type="image/png" href="../css/images/favicon.png">
-    <title>Nova Tracker</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="/css/images/favicon.png">
+    <title>Nova Tracker - {{.Compte.GameName}}#{{.Compte.TagLine}}</title>
 </head>
 <body class="about">
-    <!-- HEADER -->
     <header>
-        <a href="index.html">Accueil</a>
-        <a href="about-us.html">About-us</a>
-        <!-- RECHERCHE -->
+        <a href="/">Accueil</a>
+        <a href="/about">About-us</a>
         <search>
-            <form action="/recherche" method="get">
+            <form action="/search" method="get">
                 <input
                     type="search"
                     id="champ-recherche"
-                    name="q"
+                    name="riotid"
                     placeholder="ENTER USER#TAG"
                     required
                 />
@@ -30,118 +28,100 @@
 
     <main>
         <h1>Nova Tracker</h1>
-
-        <!-- OVERVIEW -->
         <section class="bloc">
             <h2>Overview</h2>
 
-            <!-- AVATAR + PSEUDO -->
+            <!-- avatar et user -->
             <div class="identite">
-                <img class="avatar" src="../css/images/favicon.png" alt="Icône de profil">
+                <img class="avatar" src="{{iconeProfil .Summoner.ProfileIconID}}" alt="Icône de profil">
                 <div class="infos">
-                    <span class="niveau">Niveau 312</span>
-                    <p class="pseudo">KC Theo<span class="tag">#goat</span></p>
+                    <span class="niveau">Niveau {{.Summoner.SummonerLevel}}</span>
+                    <p class="pseudo">{{.Compte.GameName}}<span class="tag">#{{.Compte.TagLine}}</span></p>
                 </div>
             </div>
 
-            <!-- RESUME : 3 CARTES -->
-            <div class="resume">
-                <!-- RANG -->
+            <div class="resume">>
+                {{range .Ligues}}
                 <div class="carte">
-                    <h3>Solo/Duo</h3>
-                    <p class="gros">Diamant II</p>
-                    <p>45 LP</p>
-                    <p>120V 98D, 55 % de victoires</p>
+                    <h3>{{if eq .QueueType "RANKED_SOLO_5x5"}}Solo/Duo{{else if eq .QueueType "RANKED_FLEX_SR"}}Flex{{else}}{{.QueueType}}{{end}}</h3>
+                    <p class="gros">{{.Tier}} {{.Rank}}</p>
+                    <p>{{.LeaguePoints}} LP</p>
+                    <p>{{.Wins}}V {{.Losses}}D, {{pourcent .WinRate}} % de victoires</p>
+                </div>
+                {{else}}
+                <div class="carte">
+                    <h3>Classé</h3>
+                    <p class="gros">Non classé</p>
+                </div>
+                {{end}}
+
+                <!-- kda -->
+                <div class="carte">
+                    <h3>KDA sur {{.Stats.Parties}} parties</h3>
+                    <p class="gros">{{printf "%.1f" .Stats.KDA}}</p>
+                    <p>{{printf "%.1f" .Stats.Kills}} / {{printf "%.1f" .Stats.Deaths}} / {{printf "%.1f" .Stats.Assists}}</p>
                 </div>
 
-                <!-- KDA GLOBAL -->
-                <div class="carte">
-                    <h3>KDA sur 10 parties</h3>
-                    <p class="gros">3.4</p>
-                    <p>6.2 / 4.1 / 7.8</p>
-                </div>
-
-                <!-- PERSOS -->
+                <!-- persos -->
                 <div class="carte">
                     <h3>Champions les plus joués</h3>
                     <ul class="persos">
+                        {{range .Stats.Champions}}
                         <li>
-                            <img src="../css/images/favicon.png" alt="Ahri">
-                            <span>Ahri</span>
-                            <span>5 parties, 60 %</span>
+                            <img src="{{iconeChampion .Nom}}" alt="{{.Nom}}">
+                            <span>{{.Nom}}</span>
+                            <span>{{.Parties}} parties, {{printf "%.0f" .WinRate}} %</span>
                         </li>
-                        <li>
-                            <img src="../css/images/favicon.png" alt="Lux">
-                            <span>Lux</span>
-                            <span>3 parties, 33 %</span>
-                        </li>
+                        {{else}}
+                        <li>Aucune partie récente</li>
+                        {{end}}
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- STATISTIQUE -->
+        <!-- stat -->
         <section class="bloc">
             <h2>Statistique</h2>
 
-            <!-- LISTE DES PARTIES -->
+            <!-- liste parties -->
             <ul class="parties">
-                <!-- WIN -->
-                <li class="partie victoire">
-                    <!-- CHAMPION -->
-                    <img class="champion" src="../css/images/favicon.png" alt="Ahri">
-                    <!-- RESULTAT ET DUREE -->
+                {{range .Affiches}}
+                <li class="partie {{if .Win}}victoire{{else}}defaite{{end}}">
+                    <!-- champion -->
+                    <img class="champion" src="{{iconeChampion .Champion}}" alt="{{.Champion}}">
+                    <!-- resultat et durée -->
                     <div class="resultat">
-                        <strong>Victoire</strong>
-                        <span>32:15</span>
+                        <strong>{{if .Win}}Victoire{{else}}Défaite{{end}}</strong>
+                        <span>{{.Duree}}</span>
                     </div>
-                    <!-- KDA -->
+                    <!-- kda -->
                     <div class="kda">
-                        <strong>8 / 2 / 10</strong>
-                        <span>9.0 KDA</span>
+                        <strong>{{.Kills}} / {{.Deaths}} / {{.Assists}}</strong>
+                        <span>{{printf "%.1f" .KDA}} KDA</span>
                     </div>
-                    <!-- CS -->
-                    <span class="cs">214 CS</span>
-                    <!-- ITEM -->
+                    <!-- cs -->
+                    <span class="cs">{{.CS}} CS</span>
+                    <!-- item -->
                     <div class="items">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
+                        {{range .Items}}
+                            {{if .}}<img src="{{iconeItem .}}" alt="">{{else}}<span class="vide"></span>{{end}}
+                        {{end}}
                     </div>
                 </li>
-
-                <!-- LOOSE -->
-                <li class="partie defaite">
-                    <!-- CHAMPION -->
-                    <img class="champion" src="../css/images/favicon.png" alt="Lux">
-                    <!-- RESULTAT ET DUREE -->
-                    <div class="resultat">
-                        <strong>Défaite</strong>
-                        <span>27:40</span>
-                    </div>
-                    <!-- KDA -->
-                    <div class="kda">
-                        <strong>3 / 7 / 5</strong>
-                        <span>1.1 KDA</span>
-                    </div>
-                    <!-- CS -->
-                    <span class="cs">168 CS</span>
-                    <!-- ITEM -->
-                    <div class="items">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <img src="../css/images/favicon.png" alt="">
-                        <span class="vide"></span>
-                        <span class="vide"></span>
-                        <span class="vide"></span>
-                        <img src="../css/images/favicon.png" alt="">
-                    </div>
-                </li>
+                {{else}}
+                <li>Aucune partie trouvée.</li>
+                {{end}}
             </ul>
+
+            <!-- pagination -->
+            {{if gt .Page.TotalPages 1}}
+            <p>
+                {{if .Page.APrecedente}}<a href="?page={{sub .Page.Numero 1}}&size={{.Page.Taille}}">← Précédent</a>{{end}}
+                Page {{.Page.Numero}} / {{.Page.TotalPages}}
+                {{if .Page.ASuivante}}<a href="?page={{add .Page.Numero 1}}&size={{.Page.Taille}}">Suivant →</a>{{end}}
+            </p>
+            {{end}}
         </section>
     </main>
 </body>

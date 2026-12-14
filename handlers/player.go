@@ -11,7 +11,7 @@ import (
 	"strconv"
 )
 
-const maxParties = 100
+const maxParties = 10
 
 func Player(w http.ResponseWriter, r *http.Request) {
 	nom := r.PathValue("nom")
@@ -89,7 +89,8 @@ boucle:
 		favoris[f.MatchID] = true
 	}
 
-	render(w, "player.html", map[string]any{
+	render(w, "profil.html", map[string]any{
+		"Stats":    logic.CalculerStats(resumes),
 		"Compte":   compte,
 		"Summoner": summoner,
 		"Ligues":   ligues,

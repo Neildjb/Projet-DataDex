@@ -1,6 +1,9 @@
 package model
 
-import "time"
+import (
+	"fmt"
+	"time"
+)
 
 type MatchSummary struct {
 	MatchID         string    `json:"matchId"`
@@ -26,4 +29,17 @@ type Favorite struct {
 	Assists  int    `json:"assists"`
 	Win      bool   `json:"win"`
 	RiotID   string `json:"riotId"`
+}
+
+// KDA renvoie (kills + assists) / deaths pour une partie.
+func (m MatchSummary) KDA() float64 {
+	if m.Deaths == 0 {
+		return float64(m.Kills + m.Assists)
+	}
+	return float64(m.Kills+m.Assists) / float64(m.Deaths)
+}
+
+// Duree renvoie la durée au format "32:05".
+func (m MatchSummary) Duree() string {
+	return fmt.Sprintf("%d:%02d", m.DurationSeconds/60, m.DurationSeconds%60)
 }

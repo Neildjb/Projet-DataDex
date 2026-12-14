@@ -26,8 +26,8 @@ func Version() string {
 	var versions []string
 	if err := get(
 		"https://ddragon.leagueoflegends.com/api/versions.json",
-		&version,
-	); err != nil || len(version) == 0 {
+		&versions,
+	); err != nil || len(versions) == 0 {
 		return versionParDefaut
 	}
 

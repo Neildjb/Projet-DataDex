@@ -78,9 +78,14 @@ func GetMatch(matchID string) (model.Match, error) {
 		regionalHost,
 		url.PathEscape(matchID),
 	)
+	// Une partie terminée (garde en mémoire)
+	if match, trouve := cacheLire(matchID); trouve {
+		return match, nil
+	}
 	var match model.Match
 	if err := get(endpoint, &match); err != nil {
 		return model.Match{}, fmt.Errorf("obtenir le match: %w", err)
 	}
+	cacheEcrire(matchID, match)
 	return match, nil
 }
