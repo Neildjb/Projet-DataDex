@@ -67,6 +67,23 @@ func renderErreur(w http.ResponseWriter, codeHTTP int, message string) {
 	_, _ = w.Write(buffer.Bytes())
 }
 
+func NotFound(w http.ResponseWriter, _ *http.Request) {
+	renderErreur(w, http.StatusNotFound, "Page introuvable")
+}
+
+func Recover(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if recuperation := recover(); recuperation != nil {
+				log.Printf("panic récupéré : %v", recuperation)
+				renderErreur(w, http.StatusInternalServerError, "Erreur interne")
+			}
+		}()
+
+		next.ServeHTTP(w, r)
+	})
+}
+
 func codeDepuisErreur(err error) (int, string) {
 	switch {
 	case errors.Is(err, api.ErrIntrouvable):

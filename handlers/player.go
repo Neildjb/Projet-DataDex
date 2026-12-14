@@ -2,10 +2,16 @@ package handlers
 
 import (
 	"DataDex/api"
+	"DataDex/logic"
+	"DataDex/model"
+	"DataDex/storage"
 	"errors"
+	"log"
 	"net/http"
 	"strconv"
 )
+
+const maxParties = 100
 
 func Player(w http.ResponseWriter, r *http.Request) {
 	nom := r.PathValue("nom")
@@ -29,25 +35,29 @@ func Player(w http.ResponseWriter, r *http.Request) {
 	}
 	compte, err := api.GetAccount(nom, tag)
 	if err != nil {
-		renderErreur(w, err)
+		code, message := codeDepuisErreur(err)
+		renderErreur(w, code, message)
 		return
 	}
 	summoner, err := api.GetSummoner(compte.PUUID)
 	if err != nil {
-		renderErreur(w, err)
+		code, message := codeDepuisErreur(err)
+		renderErreur(w, code, message)
 		return
 	}
 	ligues, err := api.GetLeagueEntries(compte.PUUID)
 	if err != nil {
-		renderErreur(w, err)
+		code, message := codeDepuisErreur(err)
+		renderErreur(w, code, message)
 		return
 	}
-	ids, err := api.GetMatchIDs(compte.PUUID, MAX_PARTIES)
+	ids, err := api.GetMatchIDs(compte.PUUID, maxParties)
 	if err != nil {
-		renderErreur(w, err)
+		code, message := codeDepuisErreur(err)
+		renderErreur(w, code, message)
 		return
 	}
-	var resumes []logic.Summary
+	var resumes []model.MatchSummary
 boucle:
 	for _, id := range ids {
 		match, err := api.GetMatch(id)
@@ -67,8 +77,15 @@ boucle:
 	page := logic.Paginer(len(filtres), numero, taille)
 	affiches := filtres[page.Debut:page.Fin]
 
+	favorisListe, err := storage.Lister()
+	if err != nil {
+		log.Printf("erreur lors du chargement des favoris : %v", err)
+		renderErreur(w, http.StatusInternalServerError, "Erreur interne")
+		return
+	}
+
 	favoris := map[string]bool{}
-	for _, f := range storage.Lister() {
+	for _, f := range favorisListe {
 		favoris[f.MatchID] = true
 	}
 
