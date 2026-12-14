@@ -3,7 +3,7 @@ package model
 import "time"
 
 type MatchSummary struct {
-	MatchID         string    `json:"macthId"`
+	MatchID         string    `json:"matchId"`
 	Champion        string    `json:"champion"`
 	Position        string    `json:"position"`
 	Mode            string    `json:"mode"`
@@ -18,7 +18,7 @@ type MatchSummary struct {
 }
 
 type Favorite struct {
-	MacthID  string `json:"matchId"`
+	MatchID  string `json:"matchId"`
 	Champion string `json:"champion"`
 	Mode     string `json:"mode"`
 	Kills    int    `json:"kills"`
